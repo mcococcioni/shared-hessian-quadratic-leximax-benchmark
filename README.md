@@ -8,11 +8,15 @@
 
 For each instance, find a lexicographic minimizer of the **nonincreasingly sorted** objective vector
 
-\[
-(g\_{\[1]}(x),\\ldots,g\_{\[m]}(x)),\\qquad
-g\_i(x)=\\tfrac12x^\\mathsf{T}Qx+c\_i^\\mathsf{T}x+d\_i,
-\\quad Ax\\le b,\\quad Q\\succeq 0.
-]
+
+$$
+\left(g_{[1]}(x),\ldots,g_{[m]}(x)\right),
+\qquad
+g_i(x)=\frac{1}{2}x^\mathsf{T}Qx+c_i^\mathsf{T}x+d_i,
+\qquad
+Ax\le b,\quad Q\succeq 0.
+$$
+
 
 This is **leximax** (lexicographic minimax), not lexicographic maximin. All numeric instance fields use **exact rational strings** (`"5"`, `"-7/3"`);
 
