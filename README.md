@@ -9,18 +9,39 @@
 For each instance, find a lexicographic minimizer of the **nonincreasingly sorted** objective vector
 
 
+
+## Mathematical formulation
+
+We consider the following lexicographic min-max
+(leximax) multiobjective quadratic optimization problem:
+
 $$
-\left(g_{[1]}(x),\ldots,g_{[m]}(x)\right),
-\qquad
-g_i(x)=\frac{1}{2}x^\mathsf{T}Qx+c_i^\mathsf{T}x+d_i,
-\qquad
-Ax\le b,\quad Q\succeq 0.
+\boxed{
+\begin{aligned}
+\underset{x\in\mathbb{R}^n}{\operatorname{lexmin}}
+\quad &
+\left(
+g_{[1]}(x),g_{[2]}(x),\ldots,g_{[m]}(x)
+\right)\\[2mm]
+\text{subject to}\quad & Ax\le b,\\[1mm]
+\text{where}\quad &
+g_i(x)=\frac12 x^\mathsf{T}Qx+c_i^\mathsf{T}x+d_i,
+\quad i=1,\ldots,m,\\
+& Q=Q^\mathsf{T}\succeq 0.
+\end{aligned}
+}
 $$
 
+Here, $g_{[1]}(x)\ge g_{[2]}(x)\ge\cdots\ge g_{[m]}(x)$
+denotes the objective values sorted in non-increasing order.
 
-This is **leximax** (lexicographic minimax), not lexicographic maximin. All numeric instance fields use **exact rational strings** (`"5"`, `"-7/3"`);
+The **leximax objective** first minimizes the largest objective
+value; among all minimizers, it minimizes the second-largest
+value; and so on, until all priorities have been considered.
 
-do not parse them via binary floating point when checking certificates.
+All benchmark instances have rational input coefficients and
+share the same positive-semidefinite Hessian $Q$ across
+all objective functions.
 
 ## Contents
 
