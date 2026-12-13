@@ -1,8 +1,6 @@
 # Shared-Hessian Quadratic Leximax Benchmark
 
-**SHQL-Bench** is a neutral collection of exact rational test instances for **lexicographic minimization of convex quadratic**
-
-**objectives sharing a common Hessian**, together with recorded results from a research comparison of certified optimization methods.
+**SHQL-Bench** is a neutral collection of exact rational test instances for **lexicographic minimization of convex quadratic objectives sharing a common Hessian**, together with recorded results from a research comparison of certified optimization methods.
 
 ## Problem definition
 
@@ -12,20 +10,17 @@ For each instance, find a lexicographic minimizer of the **nonincreasingly sorte
 
 ## Mathematical formulation
 
-We consider the following lexicographic min-max
-(leximax) multiobjective quadratic optimization problem:
+We consider the following lexicographic min-max (leximax) multiobjective quadratic optimization problem:
 
 $$
 \boxed{
 \begin{aligned}
-\underset{x\in\mathbb{R}^n}{\operatorname{lexmin}}
+\underset{x\in\mathbb{R}^n}{\mathrm{lexmin}}
 \quad &
-\left(
-g_{[1]}(x),g_{[2]}(x),\ldots,g_{[m]}(x)
-\right)\\[2mm]
-\text{subject to}\quad & Ax\le b,\\[1mm]
+\left(g_{[1]}(x),g_{[2]}(x),\ldots,g_{[m]}(x)\right)\\
+\text{subject to}\quad & Ax\le b,\\
 \text{where}\quad &
-g_i(x)=\frac12 x^\mathsf{T}Qx+c_i^\mathsf{T}x+d_i,
+g_i(x)=\frac{1}{2}x^\mathsf{T}Qx+c_i^\mathsf{T}x+d_i,
 \quad i=1,\ldots,m,\\
 & Q=Q^\mathsf{T}\succeq 0.
 \end{aligned}
@@ -39,9 +34,7 @@ The **leximax objective** first minimizes the largest objective
 value; among all minimizers, it minimizes the second-largest
 value; and so on, until all priorities have been considered.
 
-All benchmark instances have rational input coefficients and
-share the same positive-semidefinite Hessian $Q$ across
-all objective functions.
+All benchmark instances have rational input coefficients and share the same positive-semidefinite Hessian $Q$ across all objective functions.
 
 ## Contents
 
