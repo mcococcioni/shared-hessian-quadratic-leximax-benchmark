@@ -1,2 +1,71 @@
-# shared-hessian-quadratic-leximax-benchmark
-Exact rational instances and reference solutions for shared-Hessian convex quadratic lexicographic minimax optimization.
+# Shared-Hessian Quadratic Leximax Benchmark
+
+**SHQL-Bench** is a neutral collection of exact rational test instances for **lexicographic minimization of convex quadratic**
+
+**objectives sharing a common Hessian**, together with recorded results from a research comparison of certified optimization methods.
+
+## Problem definition
+
+For each instance, find a lexicographic minimizer of the **nonincreasingly sorted** objective vector
+
+\[
+(g\_{\[1]}(x),\\ldots,g\_{\[m]}(x)),\\qquad
+g\_i(x)=\\tfrac12x^\\mathsf{T}Qx+c\_i^\\mathsf{T}x+d\_i,
+\\quad Ax\\le b,\\quad Q\\succeq 0.
+]
+
+This is **leximax** (lexicographic minimax), not lexicographic maximin. All numeric instance fields use **exact rational strings** (`"5"`, `"-7/3"`);
+
+do not parse them via binary floating point when checking certificates.
+
+## Contents
+
+* `instances/aligned/`: nine paired-affine instances whose reference optimizer is the zero vector.
+* `instances/shifted/`: nine related instances with nonzero exact reference optimizers.
+* `instances/index.csv`: metadata and relative paths for all **18 unique instances**.
+* `results/aligned\\\_certified\\\_timings.csv`: 18 timed executions (3 problem sizes x 3 seeds x 2 repetitions).
+* `results/shifted\\\_certified\\\_timings.csv`: 18 timed executions (same structure).
+* `SCHEMA.md`: precise JSON data specification and result-column explanations.
+* `GENERATION.md`: instance construction and an exact mathematical optimality argument.
+* `BENCHMARK\\\_PROTOCOL.md`: provenance, interpretation and limitations of timing figures.
+* `CITATION.cff`: citation metadata (complete author and paper details before release).
+* `SHA256SUMS.txt`: file integrity manifest.
+
+## Reference values
+
+Each JSON includes a feasible rational `optimal\\\_x`, the **globally optimal sorted objective values**, and every optimal ordered sum.
+
+These references are specific to the included test families; they are not claims about arbitrary shared-Hessian instances.
+
+The proof in `GENERATION.md` uses the pair structure and can be checked without running any proprietary algorithm.
+
+## Result columns and scope
+
+Recorded outputs contrast an exact LP-based leximax method (`sharp\\\_\\\*` fields, the proposed algorithm) with repeated QCQP stages
+
+followed by independent rational KKT checks (`qcqp\\\_\\\*` / `baseline\\\_\\\*`). They are retained under the experimental names
+
+for scientific traceability; **the benchmark's name and definition are algorithm-independent**.
+
+The QCQP candidate generator used SciPy SLSQP, **not Gurobi or MOSEK**. Accepted stages passed exact rational checks.
+
+If a method did not certify, its timing must not be used in a paired certified speedup; count failures separately.
+
+Results come from pilot experiments and should not be treated as machine-independent performance rankings.
+
+CPU, memory, OS and complete dependency versions were not captured in the archived results and therefore cannot be reconstructed reliably.
+
+See `BENCHMARK\\\_PROTOCOL.md` before comparing timings.
+
+## Data availability and code
+
+This **dataset-only repository does not contain optimization, certificate-generation, or benchmark-running source code**.
+
+The corresponding research implementation is available from the paper's corresponding author **upon reasonable request**.
+
+Publishing instance files and recorded measurements does not imply that the full timing experiment can be rerun from this repository alone.
+
+## License
+
+Dataset and documentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See `LICENSE` for the attribution requirement. Please complete the author information in `CITATION.cff` before making the repository public.
+
