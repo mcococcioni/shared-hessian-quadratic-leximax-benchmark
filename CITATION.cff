@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this benchmark dataset and the associated paper when using these instances."
+title: "Shared-Hessian Quadratic Leximax Benchmark"
+type: dataset
+authors: Marco Cococcioni
+repository-code: "https://github.com/mcococcioni/shared-hessian-quadratic-leximax-benchmark"
+abstract: "Exact rational instances and reference solutions for shared-Hessian convex quadratic lexicographic minimax optimization."
+keywords:
+  - lexicographic optimization
+  - leximax
+  - multiobjective quadratic optimization
+  - rational benchmark
+  - shared Hessian
+license: CC-BY-4.0
